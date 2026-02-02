@@ -1,0 +1,293 @@
+{
+  "name": "Final 2",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "birthday",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "35ad8975-4101-4084-a17b-86a1991ff037",
+      "name": "Webhook",
+      "webhookId": "eae3c072-47dc-4f72-9914-4a8af5eb6155"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=כתוב ברכת יום הולדת יצירתית ומרגשת בעברית.\n\nפרטי מקבל הברכה:\nשם: {{ $json.body.receiver_name }}\nמין: {{ $json.body.gender }}\nתחומי עניין: {{ $json.body.interests }}\n\nפרטי השולח:\nשם השולח: {{ $json.body.sender_name }}\n\nהנחיות:\n1. התאם את הברכה למין המקבל (זכר/נקבה).\n2. שלב את תחומי העניין בצורה הומוריסטית או חכמה.\n3. סגנון הברכה: {{ $json.body.style || 'חרוזים' }}.\n4. החזר רק את טקסט הברכה עצמו, ללא הקדמות.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.8,
+      "position": [
+        208,
+        0
+      ],
+      "id": "1b6e7312-2252-41da-ae9b-2584a4f0424e",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        144,
+        208
+      ],
+      "id": "64e2fd81-7db7-4077-a828-471158239f50",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ZZ9mRHNpEcMsFT1m",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app3YfYjwUbP6yote",
+          "mode": "list",
+          "cachedResultName": "n8n2",
+          "cachedResultUrl": "https://airtable.com/app3YfYjwUbP6yote"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblRF0sg8ot44YZY1",
+          "mode": "list",
+          "cachedResultName": "Columns",
+          "cachedResultUrl": "https://airtable.com/app3YfYjwUbP6yote/tblRF0sg8ot44YZY1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Receiver Name": "={{ $('Webhook').item.json.body.receiver_name }}",
+            "Sender Name": "={{ $('Webhook').item.json.body.sender_name }}",
+            "Gender": "={{ $('Webhook').item.json.body.gender }}",
+            "Interests": "={{ $('Webhook').item.json.body.interests }}",
+            "Receiver Email": "={{ $('Webhook').item.json.body.email }}",
+            "Image URL": "={{ $('Webhook').item.json.body.style }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Receiver Name",
+              "displayName": "Receiver Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sender Name",
+              "displayName": "Sender Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Gender",
+              "displayName": "Gender",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Interests",
+              "displayName": "Interests",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Generated Greeting",
+              "displayName": "Generated Greeting",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Receiver Email",
+              "displayName": "Receiver Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Image URL",
+              "displayName": "Image URL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        560,
+        0
+      ],
+      "id": "70cd8d20-aef2-4f1e-84df-b84cec4d0d23",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "sa4FZwi0m6lgT3rI",
+          "name": "Airtable Personal Access Token account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendHTML": true,
+        "subject": "=מזל טוב! יש לך ברכה חדשה",
+        "htmlContent": "=<div dir='rtl' style='font-family: Arial; text-align: center; background-color: #f9f9f9; padding: 20px;'>\n    <h1 style='color: #FF8C00;'>יום הולדת שמח {{ $json.fields['Receiver Name'] }}!</h1>\n    <p style='font-size: 18px;'>{{ $('Basic LLM Chain').item.json.text.replace(/\\n/g, '<br>') }}</p>\n    <br>\n    <strong>באהבה,<br>{{ $json.fields['Sender Name'] }}</strong>\n</div>",
+        "sender": "=invargervi1234@gmail.com",
+        "receipients": "=invargervi1234@gmail.com",
+        "additionalFields": {},
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.sendInBlue",
+      "typeVersion": 1,
+      "position": [
+        768,
+        0
+      ],
+      "id": "1a6d8916-6b83-41c8-bf83-fa4a305bedcb",
+      "name": "Send a transactional email",
+      "credentials": {
+        "sendInBlueApi": {
+          "id": "zs4NFk8s8r7OqORQ",
+          "name": "Brevo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"status\": \"success\",\n  \"message\": \"המייל נשלח בהצלחה!\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        976,
+        0
+      ],
+      "id": "6c1262be-6bb1-491e-b48d-2e84ea999fa9",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record": {
+      "main": [
+        [
+          {
+            "node": "Send a transactional email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a transactional email": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "a3e70551-6b26-4f46-97e6-5b0d34724411",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a161ad7274310aaf57c94b4b70af637ada955df9151e932d2f03234266a41e9d"
+  },
+  "id": "k000KBH2QfOx15eo",
+  "tags": []
+}
